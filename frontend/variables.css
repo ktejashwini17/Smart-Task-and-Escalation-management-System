@@ -1,0 +1,27 @@
+/* ================================
+   INSIGHTGRID OFFICIAL COLOR PALETTE
+   ================================= */
+
+:root {
+
+    /* --- BRAND COLORS --- */
+    --ig-primary: #00B4D8;
+    --ig-primary-hover: #0096B4;
+
+    /* --- TEXT COLORS --- */
+    --ig-text-main: #ffffff;
+    --ig-text-soft: #B0BCC9;
+    --ig-text-muted: #6E7A85;
+
+    /* --- BACKGROUNDS --- */
+    --ig-bg-dark: #1A1A1A;
+    --ig-bg-panel: #222222;
+    --ig-input-bg: #2C2C2C;
+
+    /* --- BORDERS --- */
+    --ig-border-soft: #444444;
+
+    /* --- EFFECT COLORS --- */
+    --ig-btn-shadow: rgba(0, 180, 216, 0.2);
+    --ig-container-shadow: rgba(0, 0, 0, 0.5);
+}

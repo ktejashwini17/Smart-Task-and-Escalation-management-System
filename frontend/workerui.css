@@ -1,0 +1,456 @@
+/* =========================================================
+   GLOBAL RESET + BASE THEME
+   ========================================================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+  display: flex;
+  height: 100vh;
+  background: #0D1117;
+  color: #E2E8F0;
+  overflow: hidden;
+  animation: fadeInBody 0.8s ease;
+}
+
+@keyframes fadeInBody {
+  from { opacity: 0; transform: translateY(15px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   SIDEBAR
+   ========================================================= */
+#sidebar {
+  width: 200px;
+  background: #161B22;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  border-right: 1px solid #1F2937;
+  box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+  animation: fadeInSidebar 0.8s ease;
+}
+
+@keyframes fadeInSidebar {
+  from { opacity: 0; transform: translateX(-15px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 25px;
+  color: #58A6FF;
+  letter-spacing: 2px;
+}
+
+/* Sidebar Buttons */
+.side-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  background: linear-gradient(145deg, #1C2128, #0E1217);
+  color: #D1D5DB;
+  cursor: pointer;
+  transition: 0.3s ease;
+  animation: fadeInButton 0.6s ease;
+  border: 1px solid transparent;
+}
+
+@keyframes fadeInButton {
+  from { opacity: 0; transform: translateX(-10px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.side-btn:hover {
+  color: #93C5FD;
+  border-color: #3B82F6;
+  box-shadow: 0 0 10px rgba(59,130,246,0.5);
+  transform: translateX(5px);
+  animation: hoverJump 0.6s ease;
+}
+
+@keyframes hoverJump {
+  0% { transform: translateX(0); }
+  40% { transform: translateX(6px); }
+  100% { transform: translateX(5px); }
+}
+
+.logout {
+  margin-top: auto;
+}
+
+/* =========================================================
+   MAIN CONTENT
+   ========================================================= */
+#main {
+  flex: 1;
+  padding: 35px;
+  overflow-y: auto;
+  animation: fadeInMain 1s ease;
+}
+
+@keyframes fadeInMain {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.welcome {
+  font-size: 32px;
+  margin-bottom: 30px;
+  color: #F3F4F6;
+}
+
+/* =========================================================
+   DISPLAY AREAS
+   ========================================================= */
+#displaycard {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 25px;
+}
+
+#tasks-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+  padding: 20px;
+}
+
+/* =========================================================
+   GENERIC CARD (Admin Style)
+   ========================================================= */
+.card {
+  background: #1E2633;
+  padding: 35px;
+  border-radius: 18px;
+  text-align: center;
+  font-size: 18px;
+  cursor: pointer;
+  color: #E5E7EB;
+  border: 1px solid #2D3648;
+  transition: 0.35s ease;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.45);
+  animation: cardFade 0.7s ease;
+}
+
+.card:hover {
+  transform: translateY(-10px) scale(1.03);
+  border-color: #3B82F6;
+  background: #141922;
+  box-shadow: 0 0 20px rgba(59,130,246,0.45);
+  animation: hoverFloat 0.6s ease-out;
+}
+
+@keyframes hoverFloat {
+  0% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-12px) scale(1.04); }
+  100% { transform: translateY(-10px) scale(1.03); }
+}
+
+@keyframes cardFade {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================================================
+   WORKER CARD
+   ========================================================= */
+.worker-card {
+  background: rgba(15, 20, 20, 0.85);
+  backdrop-filter: blur(6px);
+  padding: 22px;
+  width: 260px;
+  margin: 18px;
+  border-radius: 18px;
+  color: #e8ffff;
+  border: 1px solid rgba(0, 255, 255, 0.25);
+  animation: iceGlow 3s infinite ease-in-out;
+  transition: transform 0.35s ease, background 0.35s ease;
+}
+
+.worker-card:hover {
+  transform: translateY(-12px) scale(1.05);
+  background: rgba(5, 40, 40, 0.9);
+}
+
+.worker-card h4 {
+  font-size: 22px;
+  margin-bottom: 12px;
+  background: linear-gradient(90deg, #00f5ff, #56ffe9, #a7fff6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.worker-card p {
+  font-size: 15px;
+  color: #dffefe;
+  letter-spacing: 0.3px;
+}
+
+@keyframes iceGlow {
+  0% { box-shadow: 0 0 10px #00f5ff33; }
+  50% { box-shadow: 0 0 26px #00f5ffbb; }
+  100% { box-shadow: 0 0 10px #00f5ff33; }
+}
+
+.task-card {
+    position: relative;   /* ← REQUIRED FIX */
+
+    background: linear-gradient(145deg, #11161e, #0a0d13);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+    padding: 20px 26px;
+    /* margin: 18px 0; */
+
+    display: flex;
+    flex-direction: column;   /* better layout for spans */
+    align-items: flex-start;
+    gap: 10px;
+
+    color: #C9D1D9;
+    font-family: "Inter", "Segoe UI", sans-serif;
+
+    box-shadow:
+        0 6px 18px rgba(0,0,0,0.45),
+        inset 0 0 10px rgba(255,255,255,0.03);
+
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.task-card:hover {
+    transform: translateY(-6px) scale(1.01);
+    border-color: rgba(88, 166, 255, 0.4);
+    box-shadow:
+        0 12px 28px rgba(0,0,0,0.6),
+        0 0 12px rgba(88,166,255,0.25);
+}
+.task-card select{
+  width:120px;
+}
+#deaddatediv{
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px;
+}
+
+/* Task title (soft main highlight) */
+.task-card .task-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #8abbf8;
+    padding: 6px 14px;
+    border-radius: 8px;
+    background: rgba(56, 139, 253, 0.12);
+    letter-spacing: 0.3px;
+
+    box-shadow: inset 0 0 10px rgba(88,166,255,0.08),
+                0 0 8px rgba(88,166,255,0.12);
+}
+
+/* Field text */
+.task-card span {
+    font-size: 0.97rem;
+    opacity: 0.95;
+}
+
+/* Highlighted labels */
+.task-card span b {
+    font-weight: 600;
+    color: #8abbf8;
+    font-size: 1rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.05);
+}
+
+/* Delete button stays inside card */
+.task-card button {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+
+  width: 34px;
+  height: 34px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 18px;
+  border: none;
+  border-radius: 50%;
+
+  background: #007bff;
+  color: white;
+
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+  transition: 0.25s ease;
+}
+
+.task-card button:hover {
+  transform: scale(1.07);
+  box-shadow: 0 6px 14px rgba(0, 123, 255, 0.5);
+}
+
+/* Highlighted labels (ID, Desc, ManagerId) */
+.task-card span b {
+    font-weight: 600;
+    color: #8abbf8;             /* Slightly brighter */
+    font-size: 1rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    gap:5px;
+    margin-left: 10px;
+
+    background: rgba(255, 255, 255, 0.05);  /* Soft highlight */
+    border: 1px solid rgba(255, 255, 255, 0.06);
+
+    box-shadow: inset 0 0 6px rgba(255,255,255,0.05);
+}
+.task-info {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;  /* allows wrapping if screen is small */
+    gap: 20px;
+    width: 100%;
+}
+#tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  padding: 20px;
+}
+label {
+  display: block;
+  margin: 12px 0 5px;
+  font-size: 14px;
+}
+
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #2c2c2c;
+  border: 1px solid #444;
+  color: white;
+  font-size: 15px;
+  transition: 0.3s;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #00e0ff;
+  box-shadow: 0 0 8px #00e0ff;
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background: #00e0ff;
+  color: black;
+  font-size: 16px;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #00aaba;
+  transform: scale(1.03);
+}
+
+.calcont{
+  display: flex;
+  flex-direction: column;
+  justify-content: right;
+}
+.calcont-label{
+  color:#00e0ff;
+  font-size: large;
+}
+input[type="date"] {
+  background: #2c2c2c;
+  color: #fff;
+  border: 1px solid #444;
+  padding: 10px;
+  border-radius: 8px;
+  width: 250px;
+  padding-right: 35px; /* space for icon */
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator {
+  filter: invert(1);   /* turns icon white */
+  opacity: 1;
+  cursor: pointer;
+}
+
+.caldis{
+  display:flex;
+  flex-direction: column;
+}
+/* Full-width container */
+.deadfil {
+  display: flex;
+  width: 100%;
+  padding: 20px 0;
+  background: #0D1117;
+  border-bottom: 1px solid #1F2329;
+}
+
+/* Left and Right halves */
+.left-side,
+.right-side {
+  flex: 1;                        /* each gets 50% width */
+  display: flex;
+  justify-content: center;        /* center horizontally */
+  align-items: center;            /* center vertically */
+}
+
+/* Headings */
+.deadfil h3 {
+  color: #FFFFFF;
+  font-size: 22px;
+  margin: 0;
+  position: relative;
+  padding-bottom: 5px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+}
+
+/* Animated underline */
+.deadfil h3::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 3px;
+  background: #FFFFFF;
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+/* Hover effect */
+.deadfil h3:hover {
+  transform: translateY(-3px);
+}
+
+.deadfil h3:hover::after {
+  width: 100%;
+}

@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>InsightGrid — Team Member</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    :root {
+        --ig-cyan: #00E0FF;
+        --ig-cyan-2: #00B4D8;
+        --ig-soft: #B0BCC9;
+        --ig-muted: #6E7A85;
+        --green: #3bd671;
+        --blue: #4fb3ff;
+        --orange: #ff9b3b;
+        --red: #ff6b6b;
+        --card-bg: linear-gradient(180deg, rgba(6, 10, 14, 0.92), rgba(8, 12, 16, 0.86));
+        --glass: rgba(255, 255, 255, 0.02);
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: Inter, system-ui, Arial
+    }
+
+    html,
+    body {
+        height: 100%;
+        background: linear-gradient(180deg, #071116, #0b1316);
+        color: #E6EEF2
+    }
+
+    /* Layout */
+    .app {
+        display: flex;
+        height: 100vh;
+        overflow: hidden
+    }
+
+    .sidebar {
+        width: 220px;
+        padding: 18px 14px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        background: linear-gradient(180deg, rgba(2, 8, 12, 0.95), rgba(4, 12, 18, 0.92));
+        border-right: 1px solid rgba(0, 180, 216, 0.04)
+    }
+
+    .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px
+    }
+
+    .brand img {
+        width: 200px;
+        height:75px;
+        border-radius: 8px;
+        object-fit: cover
+    }
+
+    .brand .name {
+        font-weight: 700;
+        color: #fff
+    }
+
+    .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 6px
+    }
+
+    .nav-btn {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--ig-soft);
+        text-align: left;
+        cursor: pointer;
+        font-size: 15px
+    }
+
+    .nav-btn.active,
+    .nav-btn:hover {
+        background: linear-gradient(90deg, rgba(0, 224, 255, 0.14), rgba(0, 180, 216, 0.10));
+        color: #fff;
+        box-shadow: 0 6px 18px rgba(0, 224, 255, 0.06)
+    }
+
+    .sidebar-bottom {
+        margin-top: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 8px
+    }
+
+    .bottom-btn {
+        padding: 10px;
+        border-radius: 8px;
+        border: none;
+        background: transparent;
+        color: var(--ig-soft);
+        text-align: left;
+        cursor: pointer
+    }
+
+    /* Main */
+    .main {
+        flex: 1;
+        display: flex;
+        flex-direction: column
+    }
+
+    .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 16px 22px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.02)
+    }
+
+    .topbar h1 {
+        font-size: 20px
+    }
+
+    .topbar input {
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        background: rgba(5, 8, 10, 0.4);
+        color: var(--ig-soft)
+    }
+
+    .content {
+        display: grid;
+        grid-template-columns: 260px minmax(520px, 1fr);
+        gap: 18px;
+        padding: 18px;
+        overflow: auto;
+        height: calc(100vh - 70px)
+    }
+
+    .card {
+        background: var(--card-bg);
+        padding: 14px;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 224, 255, 0.04);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.5)
+    }
+
+    .card-title {
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: #dff8ff
+    }
+
+    /* Calendar */
+    .month-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 6px
+    }
+
+    .day-cell {
+        background: var(--glass);
+        border-radius: 8px;
+        padding: 6px;
+        min-height: 40px;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        font-size: 12px
+    }
+
+    .day-cell .date {
+        position: absolute;
+        top: 6px;
+        left: 8px;
+        color: var(--ig-soft);
+        font-size: 12px
+    }
+
+    .day-cell .count {
+        position: absolute;
+        right: 6px;
+        top: 6px;
+        font-size: 11px;
+        color: var(--ig-muted)
+    }
+
+    .day-cell .dot-row {
+        position: absolute;
+        bottom: 6px;
+        left: 8px;
+        display: flex;
+        gap: 6px
+    }
+
+    .dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%
+    }
+
+    /* Tasks & stats */
+    .tasks-overview {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        padding: 12px
+    }
+
+    .stat-box {
+        flex: 1;
+        padding: 12px;
+        border-radius: 12px;
+        text-align: center;
+        background: rgba(255, 255, 255, 0.03)
+    }
+
+    .stat-num {
+        font-size: 20px;
+        font-weight: 700
+    }
+
+    .stat-label {
+        font-size: 13px;
+        color: var(--ig-soft)
+    }
+
+    .glow-cyan {
+        box-shadow: 0 0 20px 6px rgba(0, 224, 255, 0.18)
+    }
+
+    .glow-orange {
+        box-shadow: 0 0 20px 6px rgba(255, 155, 59, 0.28)
+    }
+
+    .glow-red {
+        box-shadow: 0 0 20px 6px rgba(255, 107, 107, 0.32)
+    }
+
+    .tasks-card {
+        max-width: 500px
+    }
+
+    .tasks-filters {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px
+    }
+
+    .tasks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    .task-item {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.02);
+        background: linear-gradient(180deg, rgba(6, 8, 10, 0.6), rgba(8, 10, 12, 0.6));
+        cursor: pointer;
+        align-items: center
+    }
+
+    .task-left {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        min-width: 0
+    }
+
+    .task-title {
+        font-weight: 600
+    }
+
+    .task-meta {
+        color: var(--ig-soft);
+        font-size: 13px
+    }
+
+    .task-right {
+        display: flex;
+        gap: 8px;
+        align-items: center
+    }
+
+    .badge {
+        padding: 6px 8px;
+        border-radius: 8px;
+        color: #001216;
+        font-weight: 700;
+        font-size: 12px
+    }
+
+    .badge.low {
+        background: var(--green)
+    }
+
+    .badge.medium {
+        background: var(--blue)
+    }
+
+    .badge.high {
+        background: var(--orange)
+    }
+
+    .badge.urgent {
+        background: var(--red)
+    }
+
+    .status-pill {
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.03);
+        background: rgba(255, 255, 255, 0.02);
+        cursor: pointer;
+        color: var(--ig-soft)
+    }
+
+    .status-pill:hover {
+        box-shadow: 0 8px 20px rgba(0, 224, 255, 0.06)
+    }
+
+    .progress-bar {
+        height: 10px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 6px;
+        overflow: hidden;
+        width: 140px
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--ig-cyan), var(--ig-cyan-2));
+        width: 0%
+    }
+
+    /* Timeline, teammates, modal */
+    .timeline-list,
+    .reports-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px
+    }
+
+    .timeline-item {
+        padding: 10px;
+        border-radius: 8px;
+        border-left: 3px solid rgba(255, 255, 255, 0.04);
+        background: rgba(0, 0, 0, 0.15)
+    }
+
+    .teammates-list {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 10px
+    }
+
+    .teammate-card {
+        padding: 10px;
+        border-radius: 10px;
+        background: rgba(255, 255, 255, 0.02);
+        display: flex;
+        gap: 12px;
+        align-items: center
+    }
+
+    .teammate-avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 8px;
+        background: linear-gradient(180deg, #0a0f12, #061014);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-weight: 700
+    }
+
+    .modal-root {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.55);
+        z-index: 3000
+    }
+
+    .modal-large {
+        width: 78vw;
+        max-width: 1200px;
+        height: 78vh;
+        border-radius: 12px;
+        background: var(--card-bg);
+        padding: 18px;
+        overflow: auto;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6)
+    }
+
+    .modal-row {
+        display: flex;
+        gap: 12px
+    }
+
+    .subtask-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 8px
+    }
+
+    .subtask-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.02)
+    }
+
+    .btn {
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer
+    }
+
+    .btn-primary {
+        background: linear-gradient(90deg, var(--ig-cyan), var(--ig-cyan-2));
+        color: #001
+    }
+
+    .btn-ghost {
+        background: transparent;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        color: var(--ig-soft)
+    }
+
+    .hint {
+        color: var(--ig-muted);
+        font-size: 13px;
+        padding: 8px
+    }
+
+    @keyframes iceGlow {
+        0% {
+            box-shadow: 0 0 10px #00eaff33
+        }
+
+        50% {
+            box-shadow: 0 0 26px #00eaffbb
+        }
+
+        100% {
+            box-shadow: 0 0 10px #00eaff33
+        }
+    }
+
+    .card,
+    .task-item {
+        animation: iceGlow 3s infinite ease-in-out
+    }
+
+    @media(max-width:900px) {
+        .content {
+            grid-template-columns: 1fr;
+            padding: 12px
+        }
+
+        .modal-large {
+            width: 92vw;
+            height: 80vh
+        }
+    }
+</style>
+
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="Pics/InsightGrid-Logo.png" alt="InsightGrid logo">
+            </div>
+
+            <nav class="nav" aria-label="main">
+                <button class="nav-btn active" data-route="dashboard">Dashboard</button>
+                <button class="nav-btn" data-route="tasks">Tasks</button>
+                <button class="nav-btn" data-route="teammember">Team Member</button>
+                <button class="nav-btn" data-route="reports">Reports</button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <button class="nav-btn" data-route="profile">Profile</button>
+                <button id="logoutBtn" class="bottom-btn">Log out</button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="topbar">
+                <h1 id="pageTitle">Dashboard</h1>
+                <input id="globalSearch" placeholder="Search..." />
+            </div>
+
+            <div id="contentArea" class="content"><!-- views mount here --></div>
+        </main>
+    </div>
+
+    <div id="modalRoot" class="modal-root" aria-hidden="true"></div>
+
+    <script src="teammember.js"></script>
+</body>
+
+</html>

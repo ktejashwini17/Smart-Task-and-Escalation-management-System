@@ -1,0 +1,25 @@
+{
+  "name": "nodeside",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "celery-client": "^0.4.2",
+    "cors": "^2.8.5",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "jwt-decode": "^4.0.0",
+    "mongoose": "^8.20.0",
+    "multer": "^2.0.2",
+    "redis": "^5.9.0",
+    "uuid": "^13.0.0"
+  }
+}

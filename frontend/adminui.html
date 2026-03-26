@@ -1,0 +1,47 @@
+x x<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STEMS Admin Dashboard</title>
+  <link rel="stylesheet" href="adminui.css">
+  <link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="nav-title">InsightGrid</div>
+    <!-- <button class="nav-btn" onclick="dashboard()">DashBoard</button> -->
+    <button class="nav-btn" onclick="taskoptions()">Tasks</button>
+    <button class="nav-btn" onclick="showmanagers()">People</button>
+    <button class="nav-btn" onclick="addtask()">Add Task</button>
+    <button class="nav-btn" onclick="showCalendar()">Calendar</button>
+    <button class="nav-btn" onclick="logout()">Logout</button>
+  </nav>
+
+  <!-- MAIN AREA -->
+  <div id="main">
+
+    <!-- HEADER -->
+    <header id="header">
+      <h1 id="welcomebar">Welcome, Admin</h1>
+    </header>
+
+    <!-- DASHBOARD CARDS -->
+    <section id="cards-container">
+
+      <div class="card">Current Tasks</div>
+      <div class="card">Completed Tasks</div>
+      <div class="card">Escalated Task</div>
+
+    </section>
+    <div id="tasks-container"></div>
+    <div id="deaddatediv"></div>
+
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3/build/jwt-decode.js"></script>
+  <script src="adminapp.js"></script>
+
+</body>
+</html>

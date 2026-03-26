@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InsightGrid - Login</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', Arial, sans-serif;
+        }
+
+        body {
+            background: url(Login-Bg.png) no-repeat center center/cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .container {
+            width: 900px;
+            height: 550px;
+            background: #1a1a1a;
+            display: flex;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .left {
+            width: 55%;
+            position: relative;
+            display: flex;
+            line-height: 0;
+            font-size: 0;
+        }
+
+        .left img {
+            width: 101%;
+            height: 101%;
+            object-fit: cover;
+            display: block;
+            margin-left: -1px; 
+            margin-top: -1px;    
+            transform: scale(1.01);        
+        }
+
+        .right {
+            width: 45%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background-color: #222;
+        }
+
+        h2 {
+            font-size: 28px;
+            color: #fff;
+            text-align: center;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .sub-text {
+            font-size: 14px;
+            color: #B0BCC9;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 14px;
+            color: #e0e0e0;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            background: #2c2c2c;
+            color: white;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+
+        input::placeholder {
+            color: #6e7a85;
+            opacity: 1;
+        }
+
+        input:focus {
+            outline: none;
+            border: 1px solid #00B4D8;
+        }
+
+        .login-btn {
+            background-color: #00B4D8;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 8px;
+            padding: 14px 0;
+            width: 100%;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 180, 216, 0.2);
+            margin-top: 10px;
+        }
+
+        .login-btn:hover {
+            background-color: #0096B4;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="left">
+            <img src="Login-Left.png" alt="InsightGrid Illustration">
+        </div>
+
+        <div class="right">
+            <h2>Welcome Back</h2>
+            <p class="sub-text">Log in to access InsightGrid</p>
+
+            <label>Username</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+
+            <label>Password</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+
+            <button class="login-btn" onclick="logincheck()">Log In</button>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3/build/jwt-decode.js"></script>
+
+<script>
+    let Backendurl="http://10.107.51.66:3000"
+window.onload = function () {
+    const token = localStorage.getItem("jwt");
+    if (!token) return;
+
+    try {
+        const decoded = jwt_decode(token);
+        const now = Math.floor(Date.now() / 1000);
+
+        if (decoded.exp < now) {
+            localStorage.removeItem("jwt");
+            return;
+        }
+
+        const rolePage = decoded.role + "ui.html";
+        window.location.href = `${rolePage}`;
+
+    } catch (error) {
+        localStorage.removeItem("jwt");
+    }
+}
+
+async function logincheck() {
+
+    const id = document.getElementById("username").value.trim();
+    const pwd = document.getElementById("password").value;
+
+    if (!id || !pwd) {
+        alert("Please enter username and password");
+        return;
+    }
+
+    const data = { un: id, pas: pwd };
+
+    const response = await fetch(`${Backendurl}/api/login`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const text = await response.text();
+
+    if (text === "Invalid Login!") {
+        alert("Invalid Login Credentials!");
+        return;
+    }
+
+    let dataal;
+    try {
+        dataal = JSON.parse(text);
+    } catch {
+        alert("Server Error!");
+        return;
+    }
+
+    if (!response.ok || !dataal.token) {
+        alert("Invalid Login!");
+        return;
+    }
+
+    localStorage.setItem("jwt", dataal.token);
+
+    const decoded = jwt_decode(dataal.token);
+    const rolePage = decoded.role + "ui.html";
+
+    window.location.href = `${rolePage}`;
+}
+</script>
+
+
+</body>
+</html>
