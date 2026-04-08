@@ -23,7 +23,4 @@ STEMS is a full-stack application designed to automate task assignment, reminder
    - `npm start`
 4. (Optional) Run Celery worker for background tasks
 
-## 📌 Future Improvements
-- User authentication
-- Dashboard analytics
-- Email/SMS notifications
+
